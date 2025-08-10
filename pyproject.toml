@@ -1,0 +1,46 @@
+[project]
+name = "cmc-inspect-8-10"
+version = "0.1.0"
+description = "CMC软件包质量检查MCP服务 - 提供构建分析和基准生成工具"
+readme = "README.md"
+authors = [
+    { name = "SillyDog5254", email = "ruyileng26@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastmcp>=2.0.0",
+    "pydantic>=2.0.0",
+    "aiofiles>=23.0.0",
+    "structlog>=23.0.0",
+    "typer>=0.9.0"
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "isort>=5.0.0",
+    "mypy>=1.0.0"
+]
+
+[project.scripts]
+cmc-inspect-server = "cmc_inspect_8_10.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.black]
+line-length = 88
+target-version = ['py313']
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
